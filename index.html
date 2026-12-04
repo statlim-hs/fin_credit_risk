@@ -58,7 +58,8 @@ nav.toc a i{display:inline-block;width:7px;height:7px;border-radius:50%;backgrou
 .hero .k{color:var(--ink);opacity:.75}
 .v{font:600 clamp(24px,3vw,36px) "IBM Plex Mono";white-space:nowrap}
 .v.red{color:var(--red)}
-input[type=range]{width:100%;accent-color:var(--red);height:28px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px;touch-action:pan-y}
+.fig canvas{touch-action:pan-y}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{font:600 15px "IBM Plex Sans KR";background:var(--bg);color:var(--ink);border:2px solid var(--rule);padding:8px 14px;min-height:42px;cursor:pointer;border-radius:999px}
 .chip:hover{background:var(--ink);color:var(--bg)}
@@ -466,7 +467,8 @@ const f=(x,d=2)=>x.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFracti
 let seed=12345;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const gauss=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd());
 const probe=document.createElement('span');probe.hidden=true;document.body.appendChild(probe);
-const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const cc=new Map();const col=v=>{if(!cc.has(v)){probe.style.color=`var(${v})`;cc.set(v,getComputedStyle(probe).color)}return cc.get(v)};
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>cc.clear());new MutationObserver(()=>cc.clear()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const canvas=cv=>{const w=cv.clientWidth,h=cv.clientHeight,dp=devicePixelRatio||1;if(cv.width!==Math.round(w*dp)||cv.height!==Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,h);x.font='13px "IBM Plex Mono", monospace';return[x,w,h]};
 const anim=(ms,step,done)=>{if(RM){step(1);done&&done();return()=>{}}let t0=null,id;const go=t=>{t0??=t;const p=Math.min(1,(t-t0)/ms);step(p);if(p<1)id=requestAnimationFrame(go);else done&&done()};id=requestAnimationFrame(go);return()=>cancelAnimationFrame(id)};
 
@@ -606,7 +608,7 @@ $('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();
  document.querySelectorAll('[data-sec]').forEach(el=>{const any=[...el.querySelectorAll('.item')].some(a=>!a.classList.contains('hide'));el.querySelector('.empty.hide,.empty:not(.item *)')?.classList.toggle('hide',any)})});
 
 /* toc highlight */
-const links=[...document.querySelectorAll('nav.toc a')];const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));const a=links.find(l=>l.classList.contains('on'));a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}}),{rootMargin:'-35% 0px -60% 0px'});
+const links=[...document.querySelectorAll('nav.toc a')];const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));const a=links.find(l=>l.classList.contains('on')),bar=document.querySelector('nav.toc .wrap');if(a&&bar){const L=a.offsetLeft-bar.offsetLeft,R=L+a.offsetWidth;if(L<bar.scrollLeft||R>bar.scrollLeft+bar.clientWidth)bar.scrollTo({left:Math.max(0,L-40),behavior:'auto'})}}}),{rootMargin:'-35% 0px -60% 0px'});
 document.querySelectorAll('#top,main section').forEach(s=>io.observe(s));
 
 /* quiz */
