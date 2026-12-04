@@ -42,9 +42,22 @@ nav.toc a.on{background:var(--ink);color:var(--bg)}
 nav.toc a i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:2px}
 .search{flex:none;margin-left:auto;display:flex;align-items:center;gap:6px;padding-left:12px}
 .search input{font:16px "IBM Plex Sans KR";border:0;border-bottom:2px solid var(--rule);background:transparent;color:var(--ink);padding:6px 2px;width:10em}
+@media(min-width:900px){
+html{scroll-padding-top:16px}
+body{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
+nav.toc{height:100vh;height:100dvh;border-bottom:0;border-right:2px solid var(--rule);padding:22px 14px 22px 18px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+nav.toc .wrap{flex-direction:column;align-items:stretch;gap:2px;overflow:visible;margin:0}
+nav.toc .brand{order:-2;border-right:0;margin:0 0 14px;padding:0 0 14px;border-bottom:2px solid var(--rule);font-size:17px}
+nav.toc .search{order:-1;margin:0 0 14px;padding:0}
+nav.toc .search input{width:100%}
+nav.toc a{border-radius:10px;padding:10px 12px;font-size:15.5px}
+.content{min-width:0}
+}
 .hero{background:var(--sun)}
-.hero h1{font-size:clamp(48px,9vw,120px);font-weight:300;letter-spacing:-.045em;line-height:.95}
-.hero h1 b{font-weight:700}
+.ttl{display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.ttl .badge{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:.4em;background:var(--ink);color:var(--sun);font:700 .62em "IBM Plex Mono";position:relative}
+.ttl .badge::after{content:"";position:absolute;top:-.18em;right:-.18em;width:.42em;height:.42em;border-radius:50%;background:var(--red);border:2px solid var(--sun)}
+.ttl small{font-size:.5em;font-weight:400;color:var(--ink);opacity:.7;letter-spacing:0;margin-left:2px;align-self:flex-end;padding-bottom:.25em}
 .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px;border-top:2px solid var(--rule);padding-top:14px;font-size:17px}
 .sub p:first-child{font-weight:600}
 .formula{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(8px,1.6vw,20px)}
@@ -158,10 +171,10 @@ svg text{font:13px "IBM Plex Mono";fill:var(--soft);paint-order:stroke;stroke:va
     <label class="search"><span class="empty" style="font-size:14px">찾기</span><input id="q" type="search" placeholder="예: CDS" autocomplete="off"></label>
   </div>
 </nav>
-
+<div class="content">
 <header class="band hero" id="top">
   <div class="wrap">
-    <h1><b>신용리스크</b><br>백과사전</h1>
+    <h1 class="ttl"><span class="badge" aria-hidden="true">EL</span>신용리스크 백과사전<small>금융공학 입문</small></h1>
     <div class="sub">
       <p>빌려준 돈을 돌려받지 못할 위험, 그 위험을 숫자로 재고 가격을 매기고 규제하는 방법을 대학생 눈높이로 하나씩 풀어 드려요.</p>
       <p>먼저 아래 공식을 직접 움직여 보세요. 메뉴 속 빨간 점이 붙은 곳에는 직접 돌려 볼 수 있는 움직이는 그림이 있어요.</p>
@@ -250,6 +263,7 @@ svg text{font:13px "IBM Plex Mono";fill:var(--soft);paint-order:stroke;stroke:va
   <p>신용리스크 백과 · 학습용 자료예요. 계산기의 IRB 공식은 바젤 기업 익스포저 기준(만기 2.5년, 규모조정 없음)을 단순화한 것이고, 프리셋과 시뮬레이션 숫자는 설명을 위한 예시예요. 인물 카드의 머리글자는 사진을 대신한 표시예요.</p>
   <p style="margin-top:10px">최종판 · 2026년 12월 · 소스 <a href="https://github.com/statlim-hs/fin_credit_risk" style="color:var(--ink)">github.com/statlim-hs/fin_credit_risk</a> · 웹 주소 <a href="https://statlim-hs.github.io/fin_credit_risk/" style="color:var(--ink)">statlim-hs.github.io/fin_credit_risk</a></p>
 </div></footer>
+</div>
 
 <script>
 window.CR={"a":{"sections":[{"id":"basics","items":[
